@@ -1,2 +1,0 @@
-instance_name,num_aircraft,num_runways,num_runs,feasible_runs,feasibility_rate_pct,best_feasible_cost,median_feasible_cost,mean_feasible_cost,std_feasible_cost,mean_penalized_fitness,mean_first_feasible_fe,mean_elapsed_ms
-airland1,10,2,5,5,100.0,433.20110118123193,758.6829002957563,699.459740296443,209.89698334955733,699.459740296443,40.0,86.60494000650942
