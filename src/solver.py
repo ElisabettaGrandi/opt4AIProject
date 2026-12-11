@@ -36,7 +36,7 @@ class SolverResult:
 
 
 class HybridSolver:
-    """prchestrates the Hybrid PSO-GA solver (or PSO-only ablation) with centralized FE tracking"""
+    """orchestrates the Hybrid PSO-GA solver (or PSO-only ablation) with centralized FE tracking"""
 
     def __init__(self, pso: Optional[ContinuousPSO] = None, ga: Optional[SteadyStateGA] = None, population_size: int = 40, alpha: float = 0.15, use_ga: bool = True, early_stop: bool = True, zero_cost_tol: float = 1e-9) -> None:
         if population_size <= 0:

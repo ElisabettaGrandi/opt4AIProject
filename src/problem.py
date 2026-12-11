@@ -137,7 +137,7 @@ class ALPInstance:
             if assigned.size < 2:
                 continue
 
-            # sort aircrafts by actial landing time
+            # sort aircrafts by actual landing time
             r_times = landing_times[assigned]
             local_order = np.lexsort((assigned, r_times)) # orders by r_times, uses assigned to solve even cases; returns local idxs that orders assigned and r_times
             ordered_aircraft = assigned[local_order]

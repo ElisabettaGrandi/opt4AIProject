@@ -93,7 +93,7 @@ class ContinuousPSO:
                 particle.velocity = new_vel
                 particle.position = new_pos
 
-                # evaluate updated landing times (discreet runways stay fixed during PSO)
+                # evaluate updated landing times (discrete runways stay fixed during PSO)
                 eval_result = evaluate_fn(particle.runways, particle.position)
                 particle.update_evaluation(eval_result)
                 swarm.update_global_memories(particle)
