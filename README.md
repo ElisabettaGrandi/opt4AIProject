@@ -55,8 +55,6 @@ Generates convergence curves (with sawtooth inertia profiles) and multi-runway G
 python gen_plots.py
 ```
 
-*(Note: verify that `data_dir` and `plots_dir` in `gen_plots.py` point to `PROJECT_ROOT / "data"` and `PROJECT_ROOT / "results" / "plots"` if you run the script directly from the project root.)*
-
 ## Problem Formulation
 
 Given $N$ aircraft ($A_1, \dots, A_N$) sorted chronologically by target landing time $T_k$ and $R$ available runways:
