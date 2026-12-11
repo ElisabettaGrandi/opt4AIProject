@@ -89,7 +89,7 @@ Each individual encodes a discrete runway vector ($r$) and continuous PSO vector
 | PSO iterations per cycle ($K$) | $20$ |
 | Steady-state replacement | $10\%$ ($4$ worst individuals / $2$ pairs) |
 | Penalty weights ($c_{\max} = \max_k(c_{\text{early},k}, c_{\text{late},k})$) | $M_{\text{fixed}} = 50\,c_{\max}$, $M_{\text{prop}} = 5\,c_{\max}$ |
-| Stopping budget ($\text{MaxFEs}$) | $\max(30\,000\; 2000 \cdot N)$ |
+| Stopping budget ($\text{MaxFEs}$) | $\max(30\,000,\; 2000 \cdot N)$ |
 
 ## Known Limitations
 
