@@ -10,7 +10,7 @@ from swarm import Swarm
 
 @dataclass
 class PSOStepLog:
-    """record captured at the end of each synchronous PSO iteration"""
+    """record captured at the end of each PSO iteration"""
     fe_count: int
     inertia_weight: float
     gbest_fitness: float
@@ -18,7 +18,7 @@ class PSOStepLog:
 
 
 class ContinuousPSO:
-    """executes a block of K synchronous continuous PSO iterations on the swarm"""
+    """executes a block of K continuous PSO iterations on the swarm"""
 
     def __init__(self, k_steps: int = 20, w_max: float = 0.9, w_peak_end: float = 0.58, w_min: float = 0.4, c_cog: float = 1.49445, c_soc: float = 1.49445) -> None:
         if k_steps < 1:
@@ -34,7 +34,7 @@ class ContinuousPSO:
         self.c_soc: float = c_soc
 
     def run_block(self, swarm: Swarm, problem: ALPInstance, evaluate_fn: Callable[[np.ndarray, np.ndarray], EvaluationResult], current_fes: int, max_fes: int) -> list[PSOStepLog]:
-        """Runs up to K synchronous PSO iterations, stopping early if remaining FEs < P"""
+        """Runs up to K PSO iterations, stopping early if remaining FEs < P"""
         if swarm.g_best is None or not swarm.particles:
             raise RuntimeError("Swarm must be initialized before running a PSO block.")
         if max_fes <= 0:

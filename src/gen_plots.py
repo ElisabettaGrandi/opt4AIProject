@@ -3,6 +3,8 @@ from __future__ import annotations
 from pathlib import Path
 import sys
 
+import matplotlib.pyplot as plt
+
 PROJECT_ROOT = Path(__file__).resolve().parent
 SRC_DIR = PROJECT_ROOT / "src"
 if SRC_DIR.exists() and str(SRC_DIR) not in sys.path:
@@ -58,8 +60,16 @@ def build_pso_only_solver() -> HybridSolver:
 
 
 def main() -> None:
-    data_dir = PROJECT_ROOT.parent / "data"
-    plots_dir = PROJECT_ROOT.parent / "results" / "plots"
+    base_dir = PROJECT_ROOT if (PROJECT_ROOT / "data").exists() else PROJECT_ROOT.parent
+    data_dir = base_dir / "data"
+    plots_dir = base_dir / "results" / "plots"
+
+    if not data_dir.exists():
+        raise FileNotFoundError(
+            f"Data directory not found at '{data_dir}'. "
+            "Place the airland*.txt files in 'data/' at the project root."
+        )
+
     plots_dir.mkdir(parents=True, exist_ok=True)
 
     # selected study cases
@@ -92,7 +102,7 @@ def main() -> None:
                 f"FirstFeas={result.first_feasible_fe}"
             )
 
-            plot_convergence(
+            fig_conv = plot_convergence(
                 result=result,
                 instance_name=f"{instance_name} [{algo_tag}]",
                 num_runways=num_runways,
@@ -100,7 +110,9 @@ def main() -> None:
                 save_path=plots_dir / f"conv_{algo_tag}_{instance_name}_R{num_runways}_seed{seed}.png",
                 show=False,
             )
-            plot_runway_gantt(
+            plt.close(fig_conv)
+
+            fig_gantt = plot_runway_gantt(
                 problem=problem,
                 result=result,
                 instance_name=f"{instance_name} [{algo_tag}]",
@@ -108,6 +120,7 @@ def main() -> None:
                 save_path=plots_dir / f"gantt_{algo_tag}_{instance_name}_R{num_runways}_seed{seed}.png",
                 show=False,
             )
+            plt.close(fig_gantt)
 
     print(f"\nGraphs saved in: {plots_dir}")
 

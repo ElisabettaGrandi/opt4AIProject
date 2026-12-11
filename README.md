@@ -2,6 +2,61 @@
 
 A hybrid metaheuristic solver for the **Multi-Runway Aircraft Landing Problem**, coupling **Particle Swarm Optimization (PSO)** for continuous landing times with a **Steady-State Genetic Algorithm (GA)** for discrete runway assignments.
 
+## Project Structure
+
+```text
+.
+├── data/                       # OR-Library Airland benchmark instances (airland*.txt)
+├── results/
+│   ├── comparative/            # Multi-seed CSV logs and summary tables
+│   └── plots/                  # Convergence and runway Gantt plots (PNG)
+├── src/
+│   ├── benchmark.py            # Multi-seed benchmarking & statistical comparison (Wilcoxon, IQR)
+│   ├── ga.py                   # Steady-State GA for discrete runway assignments
+│   ├── problem.py              # ALP instance parser and constraint/fitness evaluator
+│   ├── pso.py                  # Continuous PSO with sawtooth inertia & boundary damping
+│   ├── solver.py               # HybridSolver orchestrator and centralized FE tracking
+│   ├── swarm.py                # Particle, Swarm initialization, and global memories
+│   └── visualization.py        # Convergence curves and multi-runway Gantt charts
+├── main.py                     # Runs the full comparative benchmark suite (Hybrid vs. PSO-only)
+├── gen_plots.py                # Generates convergence and Gantt plots for selected study cases
+├── requirements.txt            # Python dependencies
+└── README.md
+```
+
+## Setup & Installation
+
+1. **Python version:** Python `3.10+` is recommended.
+2. **Install dependencies:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+3. **Download the OR-Library Airland instances:**
+   * Download the static Aircraft Landing Problem benchmark files (`airland1.txt` through `airland8.txt`) from the [OR-Library Aircraft Landing page](https://people.brunel.ac.uk/~mastjjb/jeb/orlib/airlandinfo.html) (Beasley et al., 2000).
+   * Place the `.txt` files inside the `data/` directory. The default benchmark suite requires at least:
+     * `data/airland1.txt` ($N = 10$)
+     * `data/airland2.txt` ($N = 15$)
+     * `data/airland6.txt` ($N = 30$)
+     * `data/airland8.txt` ($N = 50$)
+
+## Usage
+
+### 1. Run the Comparative Benchmark Suite
+Executes 20 independent seeds (`0..19`) comparing **Hybrid PSO-GA** against the **PSO-only ablation** across 8 `(instance, R)` scenarios, prints the comparative table (including gaps to exact MILP optima and paired Wilcoxon p-values), and exports all CSV files to `results/comparative/`:
+
+```bash
+python main.py
+```
+
+### 2. Generate Study-Case Plots
+Generates convergence curves (with sawtooth inertia profiles) and multi-runway Gantt schedules for selected instances and seeds, saving them in `results/plots/`:
+
+```bash
+python gen_plots.py
+```
+
+*(Note: verify that `data_dir` and `plots_dir` in `gen_plots.py` point to `PROJECT_ROOT / "data"` and `PROJECT_ROOT / "results" / "plots"` if you run the script directly from the project root.)*
+
 ## Problem Formulation
 
 Given $N$ aircraft ($A_1, \dots, A_N$) sorted chronologically by target landing time $T_k$ and $R$ available runways:
